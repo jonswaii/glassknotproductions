@@ -25,23 +25,16 @@ details{background:#f7f7f8;border-radius:18px;padding:20px 24px;margin:10px 0}su
 iframe{width:100%;height:660px;border:none;border-radius:20px;background:#fff}
 footer{padding:44px 0;color:#888;font-size:14px;text-align:center;border-top:1px solid #eee}
 .center{text-align:center}.sample{font-size:12px;color:#999;text-transform:uppercase;letter-spacing:.08em}
-</style></head><body>
+.svcbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}.svc{border:1px solid #ddd;background:#fff;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}.svc.on{background:#111;color:#fff;border-color:#111}</style></head><body>
 <header><div class="wrap nav"><div class="logo">Glass Knot</div><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/3aqXvS5DKuc0YWfMTBRS">Book a walkthrough</a></div></header>
 
 <div class="hero"><div class="wrap">
-<h1>Calls, bookings,<br>follow-up. Handled.</h1>
-<p class="sub">Glass Knot is the done-for-you front desk for local businesses. Every call caught, every quote followed up, every week reported back in three numbers — calls caught, jobs booked, money recovered.</p>
+<div class="svcbar"><button class="svc on" data-k="trades" onclick="setSvc('trades')">Trades & Jobs</button><button class="svc" data-k="personal" onclick="setSvc('personal')">Personal Services</button><button class="svc" data-k="other" onclick="setSvc('other')">Property & Local</button></div><p class="sample" id="tag">For trades & job shops</p><h1 id="h1">Every call answered.<br>Every job booked.</h1>
+<p class="sub" id="sub">HVAC, plumbing, roofing, cleaning — when you're on a roof or under a house, Glass Knot catches the call, qualifies the job, and books it.</p>
 <a class="btn" href="#start">See it on your business</a>
-<div class="phone"><div class="t">Sample shop · demo</div>
-<div class="msg">Missed call · 2:14 PM — customer, no answer</div>
-<div class="msg me">Sorry we missed you! What do you need done, and where?</div>
-<div class="msg">Water heater leaking, garage. Tomorrow if possible?</div>
-<div class="msg me">You're booked: tomorrow 8–10 AM. We'll text before we head out.</div>
-<div class="money">$450<small>Money recovered · one call</small></div></div>
-</div></div>
+<div class="phone"><div class="t">Live demo · switches with your business</div><div id="demo"></div></div></div></div>
 
-<section><div class="wrap"><h2>One system that earns you more</h2><p class="lede">Not software you learn. A front desk we run for you.</p>
-<div class="grid">
+<section><div class="wrap"><h2>One system that earns you more</h2><p class="lede">Not software you learn. A front desk we run for you.</p><div class="grid" id="feats">
 <div class="card"><h3>Every inquiry handled</h3><p>After hours, weekends, mid-job — calls answered and texts back in under a minute, so the job doesn't dial the next shop.</p></div>
 <div class="card"><h3>Quotes that don't die</h3><p>Every open estimate followed up on Day 2, Day 5 and Day 10, until the customer answers. You just approve the work.</p></div>
 <div class="card"><h3>Clients who come back</h3><p>Recurring service tracked and rebooked before it lapses. Compliance kept, schedules full, nobody falls off.</p></div>
@@ -65,7 +58,7 @@ footer{padding:44px 0;color:#888;font-size:14px;text-align:center;border-top:1px
 <div class="card" style="margin-top:36px"><p class="sample">Sample summary</p><p><b>New catch — 7:42 PM</b><br>Mike R. · (804) 555-0119<br>Job: water heater leaking, garage<br>Booked: tomorrow 8–10 AM<br>Notes: gate code needed, dog on site</p></div>
 </div></section>
 
-<section style="background:#f7f7f8"><div class="wrap"><h2>Simple pricing</h2><p class="lede">Month to month. No long contract. Setup covers building everything for your shop.</p>
+<section style="background:#f7f7f8"><div class="wrap"><h2>Simple pricing</h2><p class="lede"><span id="priceNote">Revenue Desk is built for you. Month to month, no long contract.</span> Setup covers building everything for your shop.</p>
 <div class="grid">
 <div class="card" style="background:#fff"><h3>Rescue</h3><div class="price">$297<span class="per">/mo</span></div><p>Missed-call text-back, after-hours answering, review requests, weekly report. $500 setup.</p><a class="btn" href="#start">Start with Rescue</a></div>
 <div class="card" style="background:#fff"><h3>Revenue Desk</h3><div class="price">$497<span class="per">/mo</span></div><p>Everything in Rescue, plus estimate follow-up Day 2/5/10 and full booking. $500 setup.</p><a class="btn" href="#start">Start with Revenue Desk</a></div>
@@ -89,4 +82,23 @@ footer{padding:44px 0;color:#888;font-size:14px;text-align:center;border-top:1px
 </div></section>
 
 <footer>Glass Knot · Richmond, VA · glassknotproductions@gmail.com<br>No fake clients. No fake reviews. No promised numbers. Sample data is labeled sample.</footer>
-</body></html>
+<script>const DATA={
+trades:{tag:"For trades & job shops",h:"Every call answered.<br>Every job booked.",sub:"HVAC, plumbing, roofing, cleaning — when you're on a roof or under a house, Glass Knot catches the call, qualifies the job, and books it.",demo:[["in","Missed call · 6:47 PM — burst pipe"],["me","Sorry we missed you! Tell me what's going on and where."],["in","Kitchen flooding, need someone tonight"],["me","Emergency — routing you to the on-call tech now. Help is coming."]],money:"$850",mlabel:"Money recovered · one call",
+feats:[["Every inquiry handled","After hours, weekends, mid-job — answered or texted back in under a minute."],["Qualified & booked","Job type, urgency, address — captured clean and booked to your calendar rules."],["Quotes that don't die","Estimates followed up Day 2, 5 and 10 until the customer answers."],["Reviews on autopilot","Every finished job asks for a review on your real page."]],
+price:"Revenue Desk is built for you"},
+personal:{tag:"For personal-service pros",h:"We catch what you miss.<br>Your judgment stays yours.",sub:"Estheticians, barbers, trainers — your clients book YOU. Glass Knot never answers for you, never decides for you. It catches the message and hands it back clean.",demo:[["in","Text · 9:12 PM — while you're with a client"],["me","Hi! [Owner] is with a client. Book here: (booking link) — or leave your name + what you need."],["in","It's Dana — usual facial, next week?"],["me","Got it, Dana. Summary sent to [Owner] between clients."]],money:"0",mlabel:"Interruptions during your day",
+feats:[["Catch, don't answer","No service answers, no booking decisions made for you — ever."],["Clean summaries","Name, number, what they want — one tidy note between clients, not a buzzing phone."],["Fees stay your call","No-show charges drafted for your one-tap approval. Never auto-charged."],["Openings flagged, not filled","Likely squeeze-in spots flagged from real timing. You decide, always."]],
+price:"Rescue is built for you"},
+other:{tag:"For property & local services",h:"Maintenance calls triaged.<br>Nothing slips.",sub:"Property managers and local services: every request caught, sorted by urgency, and logged — so nothing rots in a voicemail box over the weekend.",demo:[["in","Call · Sat 10:03 AM — tenant, no heat"],["me","Got it — no heat, unit 4B. Logged as urgent and sent to your on-call now."],["in","Thank you!"],["me","You'll get a confirmation text when it's scheduled."]],money:"24/7",mlabel:"Coverage, every day",
+feats:[["Triage by urgency","Emergencies escalate instantly. Routine requests queue clean."],["Every request logged","Who, what, where, when — nothing lives in voicemail anymore."],["Follow-up handled","Vendors and tenants chased so you don't play phone tag."],["Weekly report","Calls caught, jobs booked, money recovered — three numbers, every week."]],
+price:"Revenue Desk is built for you"}};
+function setSvc(k){const d=DATA[k];
+document.querySelectorAll('.svc').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+document.getElementById('tag').textContent=d.tag;
+document.getElementById('h1').innerHTML=d.h;
+document.getElementById('sub').textContent=d.sub;
+document.getElementById('demo').innerHTML=d.demo.map(m=>`<div class="msg ${m[0]==='me'?'me':''}">${m[1]}</div>`).join('')+`<div class="money">${d.money}<small>${d.mlabel}</small></div>`;
+document.getElementById('feats').innerHTML=d.feats.map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+document.getElementById('priceNote').textContent=d.price+'. Month to month, no long contract.';
+}
+setSvc("trades");</script></body></html>
